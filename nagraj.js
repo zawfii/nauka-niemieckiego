@@ -12,6 +12,23 @@ const GLOSY = { k: process.env.GLOS_K || 'de-DE-TanjaNeural', m: process.env.GLO
 const katalog = path.join(__dirname, 'audio');
 const folder = { k: L.nazwaPliku(GLOSY.k), m: L.nazwaPliku(GLOSY.m) };
 
+// edge-tts dokleja ok. 0,2 s ciszy na początku i 0,9 s na końcu, przez co w rozmowach są długie przerwy.
+// Przycinamy ją ffmpegiem (brew install ffmpeg); bez ffmpega nagranie zostaje z ciszą.
+const CISZA = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,'
+  + 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse';
+let ffmpeg = true;
+function przytnij(plik) {
+  if (!ffmpeg) return;
+  try {
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'mp3', '-i', plik, '-af', CISZA, '-ac', '1', '-ar', '24000', '-b:a', '48k', '-f', 'mp3', `${plik}.cisza`]);
+    fs.renameSync(`${plik}.cisza`, plik);
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    ffmpeg = false;
+    console.log('Brak ffmpeg — nagrania zostaną z ciszą na końcu. Zainstaluj: brew install ffmpeg');
+  }
+}
+
 const spis = { k: {}, m: {} };
 let nowe = 0;
 for (const { tekst, glos } of L.tekstyNiemieckie(KURS)) {
@@ -21,6 +38,7 @@ for (const { tekst, glos } of L.tekstyNiemieckie(KURS)) {
     fs.mkdirSync(path.dirname(plik), { recursive: true });
     // najpierw do pliku tymczasowego: przerwane nagranie nie zostanie uznane za gotowe
     execFileSync('uvx', ['edge-tts', '--voice', GLOSY[glos], '--text', tekst, '--write-media', `${plik}.czesc`], { stdio: 'ignore' });
+    przytnij(`${plik}.czesc`);
     fs.renameSync(`${plik}.czesc`, plik);
     nowe++;
   }

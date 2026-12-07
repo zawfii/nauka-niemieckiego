@@ -82,7 +82,7 @@ function mow(teksty, { tempo, glosy = [], naStart, naKoniec } = {}) {
     if (nr !== odtwarzanie) return;
     if (i === lista.length) return naKoniec?.();
     naStart?.(i);
-    const potem = () => setTimeout(() => czytaj(i + 1), 350);
+    const potem = () => setTimeout(() => czytaj(i + 1), 150);
     const nagranie = NAGRANIA[glosy[i] || 'k'][lista[i]] || NAGRANIA.k[lista[i]];
     if (!nagranie) return syntezator(lista[i], szybkosc, potem);
     glosnik.src = `audio/${nagranie}.mp3`;

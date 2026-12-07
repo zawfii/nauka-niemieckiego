@@ -1,0 +1,425 @@
+/* Niemiecki dla Mamy i Taty — wygląd podręcznika: ciepły papier, atrament, duże litery. */
+
+:root {
+  --papier: #f4eee2;
+  --karta: #fffcf5;
+  --atrament: #1b2430;
+  --szary: #545e6a;
+  --linia: #dcd2bf;
+  --akcent: #1d4b73;
+  --akcent-tlo: #e2ebf3;
+  --na-akcencie: #fffcf5;
+  --dobrze: #23603a;
+  --dobrze-tlo: #e0efe3;
+  --zle: #a02f28;
+  --zle-tlo: #f6e1dd;
+  --uwaga-tlo: #f8ead0;
+  --margines: #d99a90;
+  --der: #1f5a9e;
+  --die: #a83434;
+  --das: #2a6e41;
+  --cien: 0 1px 0 rgb(27 36 48 / .05), 0 10px 28px -16px rgb(27 36 48 / .25);
+  --promien: .9rem;
+  --szeryf: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --tekst: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #15191e;
+    --karta: #1e242b;
+    --atrament: #ece5d8;
+    --szary: #a5adb7;
+    --linia: #343c46;
+    --akcent: #9cc3ea;
+    --akcent-tlo: #23364a;
+    --na-akcencie: #11161b;
+    --dobrze: #8fd3a3;
+    --dobrze-tlo: #1c3325;
+    --zle: #f0a49c;
+    --zle-tlo: #3d2220;
+    --uwaga-tlo: #3a3020;
+    --margines: #7a4741;
+    --der: #8fbdf0;
+    --die: #f19a9a;
+    --das: #8fd3a3;
+    --cien: 0 1px 0 rgb(0 0 0 / .3), 0 10px 28px -16px rgb(0 0 0 / .6);
+    color-scheme: dark;
+  }
+}
+
+html { font-size: 125%; -webkit-text-size-adjust: 100%; }
+html[data-tekst="normalny"] { font-size: 112.5%; }
+html[data-tekst="ogromny"] { font-size: 142%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--atrament);
+  font-family: var(--tekst);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.strona {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+}
+
+h1, h2, h3, .znak, .powitanie span[lang], .fiszka-de, .fiszka-pl, .pytanie {
+  font-family: var(--szeryf);
+  font-optical-sizing: auto;
+  letter-spacing: -.01em;
+}
+h1 { font-size: 2rem; line-height: 1.15; margin: .4rem 0 1rem; font-weight: 650; }
+h1:focus { outline: none; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin: 1.6rem 0 .6rem; font-weight: 600; }
+h3 { font-size: 1.1rem; margin: 0 0 .6rem; font-weight: 600; }
+p { margin: 0 0 .8rem; }
+a { color: var(--akcent); text-underline-offset: .18em; }
+b { font-weight: 700; }
+
+.niewidoczne {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.drobne { font-size: .85rem; color: var(--szary); }
+.instrukcja { color: var(--szary); }
+.etykieta {
+  font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--szary); margin-bottom: .4rem;
+}
+
+/* ---------- przyciski ---------- */
+
+button, .glowny, .drugi, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--akcent); outline-offset: 3px; }
+
+.glowny, .drugi {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  width: 100%; min-height: 3.4rem; padding: .7rem 1.2rem;
+  border-radius: var(--promien); border: 2px solid var(--akcent);
+  font-size: 1.05rem; font-weight: 700; text-align: center; text-decoration: none;
+  transition: transform .08s ease, background-color .15s ease;
+}
+.glowny { background: var(--akcent); color: var(--na-akcencie); }
+.drugi { background: transparent; color: var(--akcent); }
+.glowny:active, .drugi:active { transform: translateY(1px); }
+.glowny:disabled { opacity: .35; }
+.niebezpieczny { border-color: var(--zle); color: var(--zle); }
+.dalej { margin-top: 1.8rem; }
+
+.przyciski { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+.przyciski > * { flex: 1 1 9rem; min-width: 0; }
+.przyciski.male .drugi { min-height: 2.9rem; font-size: .9rem; padding: .4rem .8rem; }
+
+.link {
+  background: none; border: 0; padding: 0; text-align: left;
+  color: inherit; text-decoration: underline dotted var(--szary); text-underline-offset: .25em;
+}
+
+.ikona { width: 1.35em; height: 1.35em; flex: none; }
+.glos {
+  flex: none; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  border: 2px solid var(--akcent); background: var(--akcent-tlo); color: var(--akcent);
+}
+.glos.duzy { width: 4.5rem; height: 4.5rem; margin: .5rem auto 1rem; }
+.glos.duzy .ikona { width: 2rem; height: 2rem; }
+
+/* ---------- pasek u góry ---------- */
+
+.pasek {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .4rem 0 .8rem; margin-bottom: .6rem;
+  border-bottom: 1px solid var(--linia);
+  font-size: .85rem;
+}
+.pasek .marka { font-family: var(--szeryf); font-weight: 600; color: var(--szary); text-align: right; }
+.pasek .marka i { font-style: italic; font-weight: 500; }
+.wstecz {
+  font-weight: 700; text-decoration: none; white-space: nowrap;
+  padding: .55rem .2rem; min-height: 2.75rem; display: inline-flex; align-items: center;
+}
+
+/* ---------- wybór osoby ---------- */
+
+.ekran-kto { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.znak { font-size: 1.2rem; font-weight: 600; color: var(--akcent); margin-bottom: .2rem; }
+.osoby { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 1.4rem; }
+.osoba {
+  aspect-ratio: 1 / .9; border-radius: 1.2rem;
+  border: 2px solid var(--linia); background: var(--karta); box-shadow: var(--cien);
+  font-family: var(--szeryf); font-size: 1.8rem; font-weight: 600;
+  transition: border-color .15s ease, transform .08s ease;
+}
+.osoba:hover, .osoba:focus-visible { border-color: var(--akcent); }
+.osoba:active { transform: scale(.98); }
+
+/* ---------- start ---------- */
+
+.powitanie { margin: 1rem 0 1.2rem; }
+.powitanie span[lang] { display: block; font-size: 2.1rem; font-weight: 650; line-height: 1.1; }
+.powitanie .pl { color: var(--szary); font-size: .95rem; }
+
+.karta {
+  background: var(--karta); border: 1px solid var(--linia); border-radius: var(--promien);
+  padding: 1.1rem 1.2rem; margin-bottom: 1rem; box-shadow: var(--cien);
+}
+.karta h2 { margin-top: 0; }
+.karta > :last-child { margin-bottom: 0; }
+.karta.glowna { border-left: 5px solid var(--akcent); }
+.karta.glowna h2 { font-size: 1.6rem; margin: .1rem 0 .3rem; }
+.karta .glowny, .karta .drugi { margin-top: .9rem; }
+
+.nr-lekcji, .nr-modulu {
+  font-family: var(--szeryf); color: var(--akcent); font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan { padding: .2rem 0 .2rem .9rem; border-left: 3px solid var(--margines); color: var(--szary); }
+
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-top: 1.4rem; }
+.menu a {
+  display: flex; flex-direction: column; gap: .1rem; min-height: 4.4rem; justify-content: center;
+  padding: .7rem .9rem; border-radius: var(--promien);
+  background: var(--karta); border: 1px solid var(--linia); color: var(--atrament); text-decoration: none;
+}
+.menu a:hover { border-color: var(--akcent); }
+.menu span { font-size: .78rem; color: var(--szary); }
+
+/* ---------- spis lekcji ---------- */
+
+.modul h2 { display: flex; gap: .6rem; align-items: baseline; }
+.lekcje { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linia); }
+.lekcja {
+  display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .6rem; align-items: baseline;
+  padding: .85rem .2rem; border-bottom: 1px solid var(--linia);
+  color: var(--atrament); text-decoration: none; min-height: 3.2rem;
+}
+a.lekcja:hover .t { text-decoration: underline; }
+.lekcja.nieaktywna { color: var(--szary); }
+.lekcja.nieaktywna .nr-lekcji { color: var(--szary); }
+.status { font-size: .75rem; color: var(--szary); white-space: nowrap; }
+.status.ok { color: var(--dobrze); font-weight: 700; }
+
+/* ---------- lekcja ---------- */
+
+.kroki { list-style: none; display: flex; gap: .35rem; padding: 0; margin: .4rem 0 .3rem; }
+.kroki li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.kroki .nr {
+  display: grid; place-items: center; width: 100%; height: 2rem; border-radius: .45rem;
+  font-size: .8rem; font-weight: 700;
+  background: var(--karta); border: 1px solid var(--linia); color: var(--szary);
+}
+.kroki .zrobiony .nr { background: var(--akcent-tlo); border-color: var(--akcent-tlo); color: var(--akcent); }
+.kroki .teraz .nr { background: var(--akcent); border-color: var(--akcent); color: var(--na-akcencie); }
+.kroki .nazwa { display: none; font-size: .65rem; color: var(--szary); text-align: center; line-height: 1.2; }
+.kroki-opis { font-size: .8rem; color: var(--szary); margin: 0; }
+@media (min-width: 46rem) {
+  .kroki .nazwa { display: block; }
+  .kroki-opis { display: none; }
+}
+
+.cel { background: var(--akcent-tlo); border-radius: .7rem; padding: .8rem 1rem; }
+
+.tresc.wejscie { animation: wejscie .28s ease-out; }
+@keyframes wejscie { from { opacity: 0; transform: translateY(6px); } }
+
+.blok {
+  background: var(--karta); border: 1px solid var(--linia); border-radius: var(--promien);
+  padding: 1rem 1.1rem; margin: 1rem 0; box-shadow: var(--cien);
+}
+.blok h2:first-child { margin-top: 0; }
+.opis { color: var(--szary); }
+.info {
+  background: var(--karta); border: 1px dashed var(--linia); border-radius: var(--promien);
+  padding: 1.1rem 1.2rem; margin: 1rem 0;
+}
+.info > :last-child { margin-bottom: 0; }
+
+/* dialog */
+.dialog { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-direction: column; gap: .6rem; }
+.kwestia {
+  display: flex; flex-direction: column; gap: .1rem;
+  max-width: 88%; padding: .6rem .85rem; border-radius: .9rem;
+  background: var(--papier); border: 1px solid var(--linia);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.kwestia.o1 { align-self: flex-end; background: var(--akcent-tlo); border-color: transparent; }
+.kwestia.mowi { border-color: var(--akcent); box-shadow: 0 0 0 2px var(--akcent); }
+.kwestia .kto { font-size: .72rem; font-weight: 700; color: var(--szary); text-transform: uppercase; letter-spacing: .05em; }
+.kwestia .de { font-size: 1.1rem; font-weight: 700; }
+.kwestia .pl { font-size: .88rem; color: var(--szary); }
+
+/* słówka */
+.slowka { list-style: none; padding: 0; margin: 1rem 0 0; }
+.slowko {
+  display: flex; gap: .9rem; align-items: flex-start;
+  padding: .9rem 0; border-bottom: 1px solid var(--linia);
+}
+.slowko > div { flex: 1; min-width: 0; }
+.slowko p { margin: 0 0 .15rem; }
+.slowko .de { font-family: var(--szeryf); font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+.slowko .mn { font-family: var(--tekst); font-size: .8rem; font-weight: 400; color: var(--szary); }
+.czyt { font-size: .8rem; color: var(--szary); font-style: italic; }
+.slowko .pl { font-size: 1rem; }
+.przyklad { display: flex; flex-direction: column; margin-top: .35rem !important; padding-left: .7rem; border-left: 2px solid var(--margines); font-size: .9rem; }
+.przyklad .link { font-weight: 700; }
+.przyklad span { color: var(--szary); }
+
+.r-der { color: var(--der); }
+.r-die { color: var(--die); }
+.r-das { color: var(--das); }
+
+/* gramatyka */
+.gramatyka b[lang], .gramatyka span[lang] { font-weight: 700; }
+.tabela { overflow-x: auto; margin: 1rem -.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .5rem; border-bottom: 1px solid var(--linia); }
+thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--szary); }
+tbody th { font-weight: 400; color: var(--szary); font-size: .82rem; }
+td .link { font-weight: 700; }
+@media (max-width: 34rem) { /* wąski telefon: wiersz tabeli jako dwie kolumny, bez przewijania w bok */
+  table, thead, tbody { display: block; }
+  tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--linia); }
+  thead th:first-child { display: none; }
+  tbody th { grid-column: 1 / -1; }
+  th, td { border: 0; padding: .15rem 0; }
+}
+details.blok summary {
+  font-family: var(--szeryf); font-size: 1.1rem; font-weight: 600; cursor: pointer;
+  min-height: 2.5rem; display: flex; align-items: center;
+}
+
+/* ---------- ćwiczenia ---------- */
+
+.licznik { font-size: .85rem; color: var(--szary); text-align: right; margin-bottom: .3rem; }
+.zadanie {
+  background: var(--karta); border: 1px solid var(--linia); border-radius: var(--promien);
+  padding: 1.2rem 1.1rem; box-shadow: var(--cien);
+}
+.polecenie { font-weight: 700; }
+.pytanie { font-size: 1.6rem; font-weight: 600; line-height: 1.25; margin: .4rem 0 1rem; }
+.podpowiedz { color: var(--szary); font-style: italic; }
+
+.opcje { display: flex; flex-direction: column; gap: .6rem; }
+.opcja {
+  width: 100%; min-height: 3.3rem; padding: .7rem 1rem; text-align: left;
+  border-radius: .75rem; border: 2px solid var(--linia); background: var(--karta);
+  font-size: 1.05rem; font-weight: 700; line-height: 1.3;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.opcja:not(:disabled):hover { border-color: var(--akcent); }
+.opcja.dobrze { background: var(--dobrze-tlo); border-color: var(--dobrze); color: var(--dobrze); }
+.opcja.dobrze::after { content: '  ✓'; }
+.opcja.zle { background: var(--zle-tlo); border-color: var(--zle); color: var(--zle); text-decoration: line-through; text-decoration-thickness: 2px; }
+.opcja.wygaszona { opacity: .45; }
+
+.rodzajniki { flex-direction: row; }
+.rodzajniki .opcja { text-align: center; font-family: var(--szeryf); font-size: 1.4rem; }
+.rodzajniki .opcja.r-der:not(.zle) { color: var(--der); }
+.rodzajniki .opcja.r-die:not(.zle) { color: var(--die); }
+.rodzajniki .opcja.r-das:not(.zle) { color: var(--das); }
+
+.pary { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pary > div { display: flex; flex-direction: column; gap: .6rem; }
+.pary .opcja { font-size: .92rem; padding: .6rem .7rem; }
+.opcja.zaznaczona { border-color: var(--akcent); background: var(--akcent-tlo); }
+.opcja.para-ok { opacity: .4; border-style: dashed; }
+.opcja.zle:not(:disabled) { animation: drgnij .3s ease; }
+@keyframes drgnij { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+.linia-odp {
+  display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end;
+  min-height: 4rem; padding: .5rem 0 .6rem; margin-bottom: 1.2rem;
+  border-bottom: 2px solid var(--atrament);
+  background: repeating-linear-gradient(to bottom, transparent 0 1.95rem, var(--linia) 1.95rem 2rem);
+}
+.pusto { color: var(--szary); font-size: .9rem; font-style: italic; }
+.kafelki { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.kafelek {
+  min-height: 3rem; padding: .45rem .9rem; border-radius: .6rem;
+  border: 2px solid var(--linia); border-bottom-width: 4px; background: var(--karta);
+  font-family: var(--szeryf); font-size: 1.15rem; font-weight: 600;
+}
+.kafelki .kafelek:disabled { color: transparent; background: var(--papier); border-style: dashed; border-bottom-width: 2px; }
+.linia-odp .kafelek { border-color: var(--akcent); }
+
+.ocena {
+  margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--promien);
+  border-left: 6px solid; animation: wejscie .2s ease-out;
+}
+.ocena.dobrze { background: var(--dobrze-tlo); border-color: var(--dobrze); }
+.ocena.zle { background: var(--zle-tlo); border-color: var(--zle); }
+.werdykt { font-family: var(--szeryf); font-size: 1.3rem; font-weight: 650; }
+.ocena.dobrze .werdykt { color: var(--dobrze); }
+.ocena.zle .werdykt { color: var(--zle); }
+.ocena .glowny { margin-top: .6rem; }
+
+/* słuchanie / czytanie */
+.pytanie-blok { border: 0; padding: 0; margin: 1.2rem 0 0; }
+.pytanie-blok legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
+
+/* mówienie i pisanie */
+.zdania { list-style: none; padding: 0; margin: 0; }
+.zdania li { padding: .9rem 0; border-bottom: 1px solid var(--linia); }
+.zdania .de { font-family: var(--szeryf); font-size: 1.35rem; font-weight: 600; margin: 0; }
+.zdania .pl { color: var(--szary); margin: 0; }
+.zdania .przyciski { margin: .6rem 0 0; }
+textarea {
+  display: block; width: 100%; padding: .8rem 1rem; margin: .4rem 0 .5rem;
+  border-radius: .75rem; border: 2px solid var(--linia); background: var(--karta);
+  font-size: 1.1rem; line-height: 1.6; resize: vertical;
+}
+textarea:focus { border-color: var(--akcent); outline: none; }
+
+/* fiszki */
+.fiszka {
+  position: relative; text-align: center;
+  background: var(--karta); border: 1px solid var(--linia); border-radius: 1.1rem;
+  padding: 2rem 1.2rem 1.4rem; box-shadow: var(--cien);
+  min-height: 13rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
+}
+.fiszka::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 2.2rem;
+  border-left: 2px solid var(--margines); opacity: .5;
+}
+.fiszka-de, .fiszka-pl { font-size: 2rem; font-weight: 600; line-height: 1.2; margin: 0; }
+.fiszka .podpowiedz { margin: 0; font-size: .9rem; }
+.odpowiedz {
+  width: 100%; margin-top: .6rem; padding-top: 1rem; border-top: 1px dashed var(--linia);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+}
+.odpowiedz .fiszka-pl, .odpowiedz .fiszka-de { font-size: 1.5rem; }
+.odpowiedz .przyklad { align-items: flex-start; text-align: left; }
+
+/* materiały */
+.materialy { list-style: none; padding: 0; margin: 0; }
+.materialy li { padding: 1rem 0; border-bottom: 1px solid var(--linia); }
+.materialy a { font-weight: 700; font-size: 1.1rem; }
+.materialy p { margin: .3rem 0 0; color: var(--szary); }
+
+/* ustawienia */
+.segment { display: flex; gap: .4rem; flex-wrap: wrap; }
+.segment button {
+  flex: 1; min-height: 3rem; padding: .5rem .7rem; border-radius: .7rem;
+  border: 2px solid var(--linia); background: var(--karta); font-weight: 700;
+}
+.segment button.aktywna { border-color: var(--akcent); background: var(--akcent); color: var(--na-akcencie); }
+.zapis { text-align: center; margin-top: 1rem; }
+
+@media (min-width: 46rem) {
+  .strona { padding-top: 2rem; }
+  h1 { font-size: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
